@@ -7,6 +7,7 @@ const FILES_TO_CACHE = [
   "./style.css",
   "./script.js",
   "./manifest.json"
+  ./icon.svg"
 ];
 
 // Install service worker
