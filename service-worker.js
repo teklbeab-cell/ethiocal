@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "ethiocal-v1";
+const CACHE_NAME = "ethiocal-v2";
 
 const FILES_TO_CACHE = [
   "./",
