@@ -1,0 +1,763 @@
+/* =================================
+   ETHIOPIAN CALENDAR - STYLE
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #087443;
+    --deep: #063d2b;
+    --gold: #e1bd58;
+    --bg: #f3f7f3;
+    --card: #ffffff;
+    --text: #193c2c;
+    --muted: #78877e;
+    --border: #e2ebe4;
+    --shadow: 0 8px 28px rgba(15, 55, 35, .07);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background .25s, color .25s;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #073e2b, #052d21);
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.nav-label {
+    color: #a8c7b5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.main-nav button {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #d2e4d9;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.main-nav button:hover,
+.main-nav button.active {
+    background: #126c4a;
+    color: white;
+    box-shadow: inset 3px 0 var(--gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 25px 10px 5px;
+    color: #a8c7b5;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-bottom small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0;
+    margin-top: 5px;
+}
+
+/* MAIN AREA */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.topbar p,
+.welcome-section p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.student-info {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+.welcome-section {
+    margin-bottom: 25px;
+}
+
+.welcome-section h1 {
+    font-size: 29px;
+    color: var(--deep);
+}
+
+/* TODAY CARD */
+
+.today-section {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    min-height: 190px;
+    background: linear-gradient(120deg, #075333, #119363);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 12px 30px rgba(5, 83, 51, .18);
+    margin-bottom: 27px;
+}
+
+.today-section h2 {
+    color: #e6c96e;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#todayDate {
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 800;
+    color: white;
+    margin: 8px 0;
+}
+
+#gregorianToday {
+    color: #d6eee1;
+}
+
+.today-icon {
+    font-size: 48px;
+    background: rgba(255,255,255,.12);
+    padding: 18px;
+    border-radius: 18px;
+}
+
+.today-decoration {
+    position: absolute;
+    right: 35px;
+    font-size: 115px;
+    opacity: .12;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+section h2 {
+    color: var(--deep);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+section h3 {
+    margin-bottom: 12px;
+}
+
+section p {
+    color: var(--muted);
+}
+
+/* CALENDAR */
+
+#calendarSection {
+    overflow: hidden;
+}
+
+.calendar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.calendar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+select,
+input {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    max-width: 100%;
+}
+
+.calendar-controls button,
+.converter-section button,
+#settingsPage button,
+#todayButton {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.calendar-controls button:hover,
+.converter-section button:hover,
+#settingsPage button:hover,
+#todayButton:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
+}
+
+#monthYear {
+    color: var(--green);
+    text-align: center;
+    margin: 15px 0;
+    font-size: 19px;
+}
+
+#weekdays,
+#calendarDays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#weekdays > * {
+    text-align: center;
+    padding: 12px 3px;
+    color: var(--green);
+    background: #edf6ef;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+#calendarDays > * {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    transition: .2s;
+}
+
+#calendarDays .calendar-day {
+    cursor: pointer;
+}
+
+#calendarDays .calendar-day:hover {
+    background: #edf6ef;
+    border-color: var(--green);
+    transform: translateY(-2px);
+}
+
+#calendarDays .today-cell {
+    background: var(--green);
+    color: white;
+    border: 2px solid var(--gold);
+    font-weight: 800;
+}
+
+#calendarDays .holiday-cell {
+    background: #fff8e5;
+    color: #98701a;
+    border: 2px solid var(--gold);
+    font-weight: 800;
+}
+
+#calendarDays .empty-day {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.calendar-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.calendar-legend {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-today,
+.legend-holiday {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.legend-today {
+    background: var(--green);
+}
+
+.legend-holiday {
+    background: var(--gold);
+}
+
+/* LOWER CARDS */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.converter-section label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.converter-section input {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+}
+
+#convertButton {
+    margin-top: 8px;
+}
+
+#conversionResult {
+    background: #edf6ef;
+    color: var(--text);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-weight: 600;
+    min-height: 50px;
+}
+
+#holidayList {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#holidayList li {
+    padding: 13px;
+    background: #f5f8f5;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+/* SETTINGS */
+
+#settingsPage label {
+    display: block;
+    margin: 17px 0 7px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#settingsPage input:not([type="checkbox"]),
+#settingsPage select {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+}
+
+#settingsPage .check-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.settings-actions {
+    margin-top: 20px;
+}
+
+#settingsPage button {
+    margin: 5px 8px 5px 0;
+}
+
+#settingsPage .secondary-button {
+    background: #75867c;
+}
+
+#settingsMessage {
+    margin-top: 15px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* ABOUT */
+
+.about-card p {
+    margin: 12px 0;
+}
+
+.about-details {
+    margin-top: 25px;
+    padding: 18px;
+    background: var(--bg);
+    border-radius: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--gold);
+    margin: 0 5px;
+}
+
+/* POPUP */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.popup-overlay[hidden] {
+    display: none;
+}
+
+.popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.popup-card h3 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.popup-card p {
+    white-space: pre-line;
+}
+
+.popup-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 20px;
+}
+
+/* THEMES */
+
+body.theme-light {
+    --green: #2875bd;
+    --deep: #174b80;
+    --bg: #f0f5fb;
+    --gold: #e4ad35;
+}
+
+body.theme-gold {
+    --green: #936b13;
+    --deep: #604509;
+    --bg: #faf4e5;
+    --gold: #d4a72c;
+}
+
+body.theme-dark {
+    --green: #36a878;
+    --deep: #d5eee0;
+    --bg: #10251c;
+    --card: #1c3529;
+    --text: #edf8f0;
+    --muted: #b4c9bb;
+    --border: #395b48;
+}
+
+body.theme-dark .sidebar {
+    background: #082d20;
+}
+
+body.theme-dark .student-info,
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark #calendarDays > * {
+    background: #1c3529;
+    color: white;
+}
+
+body.theme-dark #calendarDays .today-cell {
+    background: #087443;
+}
+
+body.theme-dark #calendarDays .holiday-cell {
+    background: #493d1c;
+    color: #ffe08a;
+}
+
+body.theme-dark #conversionResult,
+body.theme-dark #holidayList li,
+body.theme-dark .about-details {
+    background: #294638;
+    color: white;
+}
+
+body.theme-dark #weekdays > * {
+    background: #294638;
+}
+
+/* FONT SIZES */
+
+body.font-small {
+    font-size: 13px;
+}
+
+body.font-medium {
+    font-size: 15px;
+}
+
+body.font-large {
+    font-size: 17px;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .main-area {
+        padding: 22px 18px;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-nav button {
+        width: auto;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .main-area {
+        padding: 18px 12px;
+    }
+
+    .today-section {
+        padding: 22px 16px;
+        gap: 12px;
+    }
+
+    .today-icon {
+        font-size: 30px;
+        padding: 12px;
+    }
+
+    .today-decoration {
+        display: none;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    section {
+        padding: 17px 12px;
+    }
+
+    #calendarDays,
+    #weekdays {
+        gap: 3px;
+    }
+
+    #calendarDays > * {
+        min-height: 45px;
+        font-size: 12px;
+    }
+
+    #weekdays > * {
+        font-size: 11px;
+        padding: 8px 1px;
+    }
+
+    .calendar-controls {
+        width: 100%;
+    }
+
+    .calendar-controls select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* STUDENT INFORMATION */
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.student-info strong {
+    font-size: 15px;
+    color: var(--green);
+}
+
+.student-info span {
+    font-size: 12px;
+    color: var(--muted);
+}

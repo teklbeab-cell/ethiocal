@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">🇪🇹 Ethio<span>Calendar</span></div>
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="main-nav">
+            <button id="homeNav" class="active">🏠 Home</button>
+            <button id="calendarNav">📅 Calendar</button>
+            <button id="settingsNav">⚙️ Settings</button>
+            <button id="aboutNav">ℹ️ About</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>ETHIOPIAN CALENDAR</span>
+            <small>Explore every day.</small>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h2 id="siteHeading">Ethiopian Calendar</h2>
+                <p>Your Ethiopian date dashboard</p>
+            </div>
+
+            <!-- YOUR INFORMATION -->
+            <div class="student-info">
+                <strong>Tekleab Wonzie</strong>
+                <span>Student ID: 02671/17</span>
+            </div>
+        </header>
+
+        <!-- HOME PAGE -->
+        <main id="homePage">
+
+            <div class="welcome-section">
+                <h1>Welcome back!</h1>
+                <p>Explore Ethiopian dates, months and holidays.</p>
+            </div>
+
+            <!-- TODAY -->
+            <section class="today-section">
+                <div class="today-icon">🇪🇹</div>
+
+                <div class="today-content">
+                    <h2>Today's Ethiopian Date</h2>
+                    <p id="todayDate">Loading...</p>
+                    <p id="gregorianToday"></p>
+                </div>
+
+                <div class="today-decoration">✦</div>
+            </section>
+
+            <!-- CALENDAR -->
+            <section id="calendarSection">
+                <div class="calendar-top">
+                    <div>
+                        <h2>📅 Ethiopian Calendar</h2>
+                        <p>Choose a month and year</p>
+                    </div>
+
+                    <div class="calendar-controls">
+                        <button id="prevMonth" aria-label="Previous month">❮</button>
+                        <select id="monthSelect" aria-label="Select month"></select>
+                        <select id="yearSelect" aria-label="Select year"></select>
+                        <button id="nextMonth" aria-label="Next month">❯</button>
+                    </div>
+                </div>
+
+                <h3 id="monthYear"></h3>
+                <div id="weekdays"></div>
+                <div id="calendarDays"></div>
+
+                <div class="calendar-bottom">
+                    <button id="todayButton">Go to Today</button>
+
+                    <div class="calendar-legend">
+                        <span><i class="legend-today"></i> Today</span>
+                        <span><i class="legend-holiday"></i> Holiday</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONVERTER AND HOLIDAYS -->
+            <div class="lower-grid">
+
+                <section class="converter-section">
+                    <h2>🔄 Date Converter</h2>
+                    <p>Convert a Gregorian date to Ethiopian date.</p>
+
+                    <label for="gregorianDate">Choose Gregorian date</label>
+                    <input type="date" id="gregorianDate">
+
+                    <button id="convertButton">Convert Date</button>
+
+                    <div id="conversionResult" aria-live="polite">
+                        Your converted date will appear here.
+                    </div>
+                </section>
+
+                <section id="holidaySection">
+                    <h2>🎉 Ethiopian Holidays</h2>
+                    <ul id="holidayList"></ul>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- SETTINGS PAGE -->
+        <main id="settingsPage" hidden>
+            <section>
+                <h2>⚙️ Website Settings</h2>
+                <p>Customize your calendar appearance.</p>
+
+                <label for="themeSelect">Website Theme</label>
+                <select id="themeSelect">
+                    <option value="green">Green</option>
+                    <option value="light">Blue</option>
+                    <option value="dark">Dark</option>
+                    <option value="gold">Gold</option>
+                </select>
+
+                <label for="fontSelect">Font Size</label>
+                <select id="fontSelect">
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+
+                <label for="weekStart">Week Starts On</label>
+                <select id="weekStart">
+                    <option value="sunday">Sunday</option>
+                    <option value="monday">Monday</option>
+                </select>
+
+                <label class="check-label">
+                    <input type="checkbox" id="showHolidays" checked>
+                    Show holidays
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" id="showSaints" checked>
+                    Show saint information
+                </label>
+
+                <label for="siteTitle">Website Title</label>
+                <input type="text" id="siteTitle" value="Ethiopian Calendar">
+
+                <div class="settings-actions">
+                    <button id="saveSettings">Save Settings</button>
+                    <button id="resetSettings" class="secondary-button">
+                        Reset Settings
+                    </button>
+                </div>
+
+                <p id="settingsMessage" aria-live="polite"></p>
+            </section>
+        </main>
+
+        <!-- ABOUT PAGE -->
+        <main id="aboutPage" hidden>
+            <section class="about-card">
+                <h2>ℹ️ About This Website</h2>
+
+                <p>
+                    Ethiopian Calendar is a website designed to display
+                    Ethiopian dates, months and selected holidays.
+                </p>
+
+                <p>
+                    It also provides a Gregorian-to-Ethiopian date converter
+                    and customizable display settings.
+                </p>
+
+                <div class="about-details">
+                    <p><strong>Project:</strong> Ethiopian Calendar</p>
+                    <p><strong>Developer:</strong> Tekleab Wonzie</p>
+                    <p><strong>Student ID:</strong> 02671/17</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            🇪🇹 Ethiopian Calendar <span>•</span> Designed for learning
+        </footer>
+
+    </div>
+</div>
+
+<!-- DATE POPUP -->
+<div id="saintPopup" class="popup-overlay" hidden>
+    <div class="popup-card">
+        <button id="closePopup" class="popup-close">✕</button>
+        <h3 id="popupTitle">Date information</h3>
+        <p id="popupText"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
